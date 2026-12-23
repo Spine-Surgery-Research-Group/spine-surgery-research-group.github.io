@@ -1,0 +1,38 @@
+# Rebuilds and publishes the site whenever the main branch changes on GitHub.
+# Does nothing until this folder is on GitHub with Pages set to "GitHub Actions".
+name: Publish site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # Files uploaded through github.com can land outside their folders. Put them back.
+      - name: Sort loose files into folders
+        run: |
+          shopt -s nullglob
+          mkdir -p pages posts assets/images
+          for f in *.html; do mv "$f" pages/; done
+          for f in *.md; do [ "$f" = README.md ] || mv "$f" posts/; done
+          for f in site.css site.js icon.svg; do [ ! -f "$f" ] || mv "$f" assets/; done
+          for f in *.jpg *.jpeg *.png *.gif *.webp; do mv "$f" assets/images/; done
+      - run: python3 build.py --publish
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        
