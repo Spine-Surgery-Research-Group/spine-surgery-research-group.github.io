@@ -1,0 +1,35 @@
+<div class="wrap page-head">
+  <h1>Write to us</h1>
+  <p class="lead">Tell us what is on your mind. We are glad to hear from students, collaborators and curious readers.</p>
+</div>
+<section class="wrap split contact">
+  <form id="contact" data-email="{{contact_email}}">
+    <p class="notice" id="no-email" hidden>The lab’s email address has not been added to this site yet. You can still try the form.</p>
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" required maxlength="100">
+    <label for="topic">What is it about?</label>
+    <select id="topic" name="topic">
+      <option>Joining the lab</option>
+      <option>Working together on research</option>
+      <option>Speaking or teaching</option>
+      <option>JotLogs</option>
+      <option>Something else</option>
+    </select>
+    <label for="message">Your message</label>
+    <textarea id="message" name="message" rows="8" required maxlength="1500"></textarea>
+    <button class="button" type="submit">Open in my email</button>
+    <p class="hint">This opens your own email app with the message filled in. Nothing is sent until you press send there.</p>
+    <div id="after" hidden>
+      <p role="status" id="after-text"></p>
+      <textarea id="draft" rows="8" readonly aria-label="Your message, ready to copy"></textarea>
+      <button type="button" id="copy" class="plain-button">Copy message</button>
+    </div>
+    <noscript><p class="notice">This form needs JavaScript to fill in the email for you.</p></noscript>
+  </form>
+  <aside>
+    <h2>Patients</h2>
+    <p>Please do not send medical details through this form. To reach the clinic, call <a href="tel:+12028776000">202-877-6000</a>.</p>
+    <h2>Find us</h2>
+    <address>MedStar Orthopaedic Institute<br>MedStar Washington Hospital Center<br>106 Irving St. NW, POB North, Suite 5000<br>Washington, DC 20010</address>
+  </aside>
+</section>
